@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Test de temperamentos</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Figtree:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: cálido y lúdico, para jugar en grupo, sin perder claridad.
+   IDEA: la rueda clásica de los cuatro humores y elementos (fuego, aire, tierra, agua).
+   PICTURE: una rueda de cuatro cuadrantes que se llena en vivo con cada respuesta.
+   COLOUR and TYPE: blanco con tinta oscura; fuego, sol, violeta y agua como acentos. Young Serif + Figtree.
+   LAYOUT: pregunta a la izquierda y rueda a la derecha; en móvil se apilan; abajo, el resultado y la tabla del grupo. */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#121318);--ink:light-dark(#1b1c22,#eeeef2);--mut:light-dark(#5d6070,#a6a8b6);--line:light-dark(#e3e4ea,#2b2d36);--card:light-dark(#f5f5f8,#1b1d24);
+--col:#d9412b;--san:#e9a300;--mel:#5b47a8;--fle:#1f7fb8}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(28px,4vw,64px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+h1,h2,h3{font-family:"Young Serif",Georgia,serif;font-weight:400;line-height:1.08;text-wrap:balance;margin:0}
+h1{font-size:clamp(30px,4.4vw,48px)}h2{font-size:clamp(26px,3.4vw,38px)}h3{font-size:21px}
+.lede{color:var(--mut);max-width:62ch;margin:10px 0 0}
+.top{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center;margin-top:26px}
+.panel{background:var(--card);border-radius:18px;padding:clamp(20px,3vw,32px)}
+.prog{height:8px;background:var(--line);border-radius:9px;overflow:hidden}.prog i{display:block;height:100%;width:0;background:var(--ink);transition:width .3s}
+.meta{display:flex;justify-content:space-between;color:var(--mut);font-size:14px;margin:10px 0 18px}
+.q{font-family:"Young Serif",Georgia,serif;font-size:clamp(21px,2.4vw,26px);line-height:1.2;margin:0 0 18px}
+.opts{display:grid;gap:10px}
+button{font:inherit;color:inherit;cursor:pointer}
+.opt{text-align:start;min-height:52px;padding:12px 16px;border:2px solid var(--line);border-radius:12px;background:var(--bg);transition:border-color .15s,transform .15s}
+.opt:hover{border-color:var(--ink)}.opt.on{border-color:var(--ink);background:var(--ink);color:var(--bg)}
+button:focus-visible,input:focus-visible{outline:3px solid var(--fle);outline-offset:2px}
+.nav{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+.btn{min-height:44px;padding:10px 18px;border-radius:999px;border:2px solid var(--ink);background:transparent;font-weight:600}
+.btn.pri{background:var(--ink);color:var(--bg)}.btn:disabled{opacity:.35;cursor:default}
+label{font-weight:600;display:block;margin-bottom:6px}
+input[type=text]{font:inherit;font-size:16px;width:100%;min-height:48px;padding:10px 14px;border-radius:12px;border:2px solid var(--line);background:var(--bg);color:var(--ink)}
+.seg{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0 4px}.seg button{min-height:44px;padding:8px 16px;border-radius:999px;border:2px solid var(--line);background:var(--bg)}.seg button.on{border-color:var(--ink);background:var(--ink);color:var(--bg)}
+.fig{position:relative;aspect-ratio:1;max-width:460px;width:100%;margin:0 auto}.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.legend{display:grid;grid-template-columns:1fr 1fr;gap:6px 16px;max-width:460px;margin:14px auto 0;font-size:14px}
+.legend span{display:flex;align-items:center;gap:8px}.legend b{width:12px;height:12px;border-radius:50%;flex:none}
+.res{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,3vw,40px);margin-top:20px}
+.bar{display:grid;grid-template-columns:7.5em minmax(0,1fr) 3em;gap:10px;align-items:center;margin:8px 0}
+.bar div{height:14px;background:var(--line);border-radius:9px;overflow:hidden}.bar div i{display:block;height:100%;border-radius:9px}
+.bar span:last-child{text-align:right;font-variant-numeric:tabular-nums}
+.big{font-family:"Young Serif",Georgia,serif;font-size:clamp(34px,5vw,52px);line-height:1.05}
+.tag{display:inline-block;padding:3px 12px;border-radius:999px;color:#fff;font-weight:600;font-size:14px}
+ul{padding-inline-start:1.2em;margin:6px 0}
+.note{font-size:13px;color:var(--mut)}
+table{width:100%;border-collapse:collapse;margin-top:12px}th,td{text-align:start;padding:10px 8px;border-bottom:1px solid var(--line)}th{font-size:14px;color:var(--mut);font-weight:600}
+.dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-inline-end:6px}
+.types{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:18px}
+.types article{border-top:6px solid;padding-top:12px}
+.hide{display:none!important}
+@media(max-width:900px){.types{grid-template-columns:1fr 1fr}}
+@media(max-width:720px){.top,.res{grid-template-columns:1fr}.fig{max-width:300px}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal}.stack td:empty{display:none}.types{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style><script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script></head>
+<body>
+<section class="band"><div class="wrap">
+  <h1>¿Cuál es tu temperamento?</h1>
+  <p class="lede"><span id="nq">75</span> preguntas rápidas (unos 10 minutos). Elige la opción que más se parezca a ti, no la que te gustaría ser. Pueden pasarse el celular entre todos: cada resultado queda guardado en la tabla del grupo.</p>
+  <div class="top">
+    <div class="panel" id="stage"></div>
+    <div><div class="fig"><svg id="wheel" viewBox="0 0 400 400" role="img" aria-label="Rueda de los cuatro temperamentos"></svg></div>
+      <div class="legend" id="legend"></div></div>
+  </div>
+</div></section>
+
+<section class="band hide" id="resBand" style="border-top:1px solid var(--line)"><div class="wrap" id="result"></div></section>
+
+<section class="band" style="border-top:1px solid var(--line)"><div class="wrap">
+  <h2>Resultados del grupo</h2>
+  <p class="lede">Se guardan solo en este dispositivo. Usa “Copiar resumen” para mandarlos al chat del grupo.</p>
+  <div id="group"></div>
+</div></section>
+
+<section class="band" style="border-top:1px solid var(--line)"><div class="wrap">
+  <h2>Los cuatro temperamentos</h2>
+  <div class="types" id="types"></div>
+  <p class="note" style="margin-top:22px">Modelo clásico de Hipócrates y Galeno. Es un juego para conocerse, no un diagnóstico psicológico. Los temperamentos son los mismos para hombres y mujeres; las descripciones por género muestran cómo suelen verse, pero cada persona es distinta.</p>
+</div></section>
+
+<script>
+{
+const T={
+ col:{n:'Colérico',nf:'Colérica',el:'Fuego',c:'var(--col)',hex:'#d9412b',
+  r:'Líder, decidido, práctico y competitivo. Va directo a la meta.',
+  f:['Toma decisiones rápido','Organiza y dirige','No se rinde fácil'],d:['Impaciente','Puede ser mandón','Le cuesta pedir perdón'],
+  h:'Toma el control del grupo, organiza y va directo al grano. Respeta a quien le habla claro.',
+  m:'Emprendedora y firme, dice las cosas como son y marca el ritmo del grupo.',
+  t:'Practica escuchar antes de decidir y reconoce el esfuerzo de los demás.'},
+ san:{n:'Sanguíneo',nf:'Sanguínea',el:'Aire',c:'var(--san)',hex:'#e9a300',
+  r:'Alegre, sociable, espontáneo y optimista. Contagia energía.',
+  f:['Hace amigos con facilidad','Anima al grupo','Se recupera rápido'],d:['Desordenado','Se distrae','Promete más de lo que cumple'],
+  h:'El alma de la fiesta: cuenta historias, hace reír y conoce a todo el mundo.',
+  m:'Expresiva y cálida, une a la gente y llena de vida cualquier plan.',
+  t:'Anota tus compromisos y termina una cosa antes de empezar otra.'},
+ mel:{n:'Melancólico',nf:'Melancólica',el:'Tierra',c:'var(--mel)',hex:'#5b47a8',
+  r:'Profundo, detallista, perfeccionista y leal. Siente las cosas con intensidad.',
+  f:['Planifica con cuidado','Creativo y sensible','Amigo muy leal'],d:['Muy autocrítico','Tiende al pesimismo','Guarda rencores'],
+  h:'Analítico y reservado, exigente consigo mismo; se abre con pocas personas de confianza.',
+  m:'Sensible y organizada, con mucha empatía y buen ojo para los detalles.',
+  t:'Acepta que “bien hecho” a veces basta y comparte lo que sientes.'},
+ fle:{n:'Flemático',nf:'Flemática',el:'Agua',c:'var(--fle)',hex:'#1f7fb8',
+  r:'Tranquilo, paciente, diplomático y buen oyente. Trae calma.',
+  f:['Sereno bajo presión','Media en los conflictos','Constante y confiable'],d:['Indeciso','Lento para arrancar','Evita los conflictos'],
+  h:'Sereno incluso bajo presión; es el que calma las peleas y todos confían en él.',
+  m:'Pacífica y confiable, escucha a todos y busca que el grupo esté en armonía.',
+  t:'Atrévete a dar tu opinión y ponte metas pequeñas con fecha.'}};
+const K=['col','san','mel','fle'];
+const Q=[
+['En un trabajo en equipo, yo…',['tomo el mando y reparto tareas','animo a todos y propongo ideas','me encargo de planear los detalles','apoyo donde haga falta y mantengo la paz']],
+['Cuando surge un problema…',['actúo de inmediato','le busco el lado positivo','lo analizo a fondo antes de moverme','espero con calma a ver cómo se da']],
+['En una fiesta, normalmente…',['organizo o decido a dónde ir','hablo con todos y me río mucho','estoy con dos o tres de confianza','observo tranquilo y disfruto']],
+['Mi defecto más común es…',['la impaciencia','el desorden','el pesimismo','la indecisión']],
+['Lo que más me motiva es…',['lograr metas y ganar','divertirme con la gente','hacer las cosas perfectas','la estabilidad y la armonía']],
+['Cuando me enojo…',['exploto rápido','se me pasa enseguida','me lo guardo mucho tiempo','casi nunca me enojo']],
+['Mis amigos me describirían como…',['decidido','divertido','profundo','tranquilo']],
+['Si tengo que esperar en una fila larga…',['me desespero y busco otra opción','me pongo a conversar con alguien','pienso en mis cosas o leo','espero sin problema']],
+['Cuando tomo decisiones…',['decido rápido y sigo adelante','sigo lo que siento en el momento','comparo todas las opciones con cuidado','me tomo mi tiempo y pido opinión']],
+['Mi cuarto o escritorio suele estar…',['práctico, solo lo necesario','lleno de cosas por todos lados','ordenado y con cada cosa en su lugar','cómodo, sin mucho esfuerzo']],
+['Ante una crítica…',['la discuto si no estoy de acuerdo','me río y lo dejo pasar','me afecta y la pienso mucho','la escucho y sigo igual de tranquilo']],
+['Mi manera de hablar es…',['directa y al grano','animada, con muchas historias','cuidadosa, eligiendo las palabras','pausada y suave']],
+['Un fin de semana ideal es…',['avanzar en un proyecto o competir','salir con mucha gente','un plan tranquilo con música, arte o lectura','descansar sin horarios']],
+['Frente a un cambio de planes…',['tomo control y armo un plan nuevo','¡genial, algo distinto!','me incomoda, me gusta saber qué pasará','me adapto sin quejarme']],
+['En una discusión de grupo…',['defiendo mi punto hasta convencer','cambio de tema para aliviar la tensión','noto los errores en los argumentos','busco que todos se pongan de acuerdo']],
+['Me cuesta…',['tener paciencia con los lentos','terminar lo que empiezo','perdonar y olvidar','arrancar con algo nuevo']],
+['Cuando alguien me cuenta un problema…',['le digo qué hacer para resolverlo','intento animarlo y hacerlo reír','lo entiendo y siento lo que siente','lo escucho todo el tiempo que necesite']],
+['Mi energía durante el día es…',['alta y enfocada','alta pero dispersa','variable, según mi estado de ánimo','estable y tranquila']],
+['Prefiero un trabajo donde…',['pueda dirigir y tomar decisiones','trate con mucha gente','haya calidad y precisión','haya un ambiente estable y sin presión']],
+['Con mis metas…',['me pongo metas grandes y las persigo','tengo muchas, pero cambio seguido','las planeo paso a paso','prefiero no presionarme mucho']],
+['Cuando me equivoco…',['lo arreglo rápido y sigo','me río de mí mismo','me castigo pensándolo mucho','no me preocupo demasiado']],
+['En el chat del grupo yo…',['propongo planes y fechas','mando memes y audios largos','leo todo y respondo con cuidado','reacciono con un emoji y ya']],
+['Me siento mejor cuando…',['tengo el control de la situación','soy el centro de atención','todo está en orden','no hay conflictos']],
+['Mi frase sería…',['“Hagámoslo ya”','“¡Qué divertido!”','“Hay que hacerlo bien”','“Tranqui, todo se arregla”']],
+['Cuando llego a un lugar nuevo…',['busco quién manda y cómo funciona','saludo a todos y hago amigos','observo con cuidado antes de hablar','me quedo tranquilo en un rincón cómodo']],
+['Si un amigo llega tarde…',['me molesta y se lo digo','ni lo noto, estaba conversando','me siento poco valorado','no pasa nada, lo espero']],
+['En los juegos de mesa…',['juego para ganar','juego para reírme','leo bien las reglas y pienso cada jugada','juego relajado, me da igual ganar']],
+['Cuando planeo un viaje…',['decido el destino y organizo a todos','improviso sobre la marcha','hago un itinerario detallado','me adapto a lo que decidan los demás']],
+['Mi forma de gastar dinero…',['invierto en lo que me sirve para avanzar','gasto en salidas y gustos del momento','ahorro y comparo precios con cuidado','gasto poco, no necesito mucho']],
+['Ante una injusticia…',['reacciono y la enfrento de inmediato','la comento con todos','me duele y la recuerdo por mucho tiempo','prefiero no meterme']],
+['Mi relación con las reglas…',['las cambio si estorban','me las salto sin darme cuenta','las sigo al pie de la letra','las acepto para evitar problemas']],
+['Cuando estoy triste…',['me pongo a hacer algo para no pensar','busco a alguien que me haga reír','me encierro en mis pensamientos','espero tranquilo a que pase']],
+['Al trabajar en un examen o tarea…',['termino rápido y entrego','lo dejo para el último momento','reviso varias veces cada detalle','avanzo a mi ritmo, sin apuro']],
+['La gente se acerca a mí porque…',['les doy seguridad y dirección','los hago sentir alegres','los entiendo profundamente','les transmito paz']],
+['Mi tono de voz suele ser…',['fuerte y firme','alto y expresivo','bajo y cuidadoso','suave y calmado']],
+['En un conflicto entre dos amigos…',['digo quién tiene la razón','hago una broma para aliviar el ambiente','analizo lo que siente cada uno','los escucho y busco un punto medio']],
+['Cuando me hacen un regalo…',['valoro que sea útil','lo celebro con mucha emoción','me fijo en el detalle y lo guardo con cariño','lo agradezco con sencillez']],
+['Lo que más me molesta de otros es…',['la lentitud y la falta de iniciativa','que sean aburridos','la falta de cuidado y de sinceridad','que griten o armen problemas']],
+['Al contar una anécdota…',['voy al punto','exagero para que dé más risa','cuento cada detalle','la cuento breve y tranquilo']],
+['Mi lugar en una foto de grupo…',['adelante y al centro','haciendo la pose más graciosa','prefiero tomar la foto','donde me pongan']],
+['Si me piden ayuda a última hora…',['ayudo, pero organizo cómo se hará','digo que sí sin pensarlo','me estresa porque no lo había planeado','ayudo con calma']],
+['Mis cambios de humor son…',['pocos, pero intensos cuando me enojo','rápidos, pero se me pasan','frecuentes y profundos','casi no tengo']],
+['Me describo como alguien…',['ambicioso','entusiasta','sensible','pacífico']],
+['Cuando tengo una idea…',['la pongo en marcha de inmediato','la cuento a todos con emoción','la pienso mucho antes de compartirla','la guardo hasta que alguien pregunte']],
+['En el deporte o la actividad física…',['me gusta competir y ganar','me gusta por la diversión en grupo','prefiero algo individual y técnico','prefiero algo suave como caminar']],
+['Mi relación con el tiempo…',['siempre voy con prisa','suelo llegar tarde','soy puntual y lo planeo','no me apuro por nada']],
+['Si alguien no está de acuerdo conmigo…',['insisto hasta convencerlo','no le doy mucha importancia','me pregunto si yo estoy mal','lo dejo pasar para no discutir']],
+['Lo que me da miedo es…',['perder el control','que me rechacen o aburrirme','fallar o equivocarme','los conflictos y los cambios bruscos']],
+['Me relajo…',['haciendo algo productivo','con amigos y música','solo, con algo que me inspire','durmiendo o sin hacer nada']],
+['Ante una tarea repetitiva…',['la delego o la hago rápido','me aburro enseguida','la hago con precisión','la hago sin quejarme']],
+['Si gano un premio…',['pienso en el próximo reto','lo celebro a lo grande','pienso en lo que pude hacer mejor','lo agradezco con humildad']],
+['Mi forma de mostrar cariño es…',['haciendo cosas para proteger o ayudar','con abrazos, risas y palabras','con detalles pensados y cartas','acompañando y estando presente']],
+['Cuando algo sale mal en el grupo…',['tomo el control para arreglarlo','intento levantar el ánimo','busco la causa del error','mantengo la calma para que nadie se altere']],
+['Mis redes sociales…',['las uso para mis proyectos o logros','publico mucho y comento todo','publico poco, pero cuidado','casi no publico, solo miro']],
+['Prefiero películas…',['de acción o de estrategia','de comedia','de drama o profundas','tranquilas o de animación']],
+['Cuando alguien me pide opinión…',['la doy directa, aunque duela','digo algo positivo para animarlo','la pienso bien y doy detalles','digo algo amable y neutral']],
+['Mi mayor fortaleza es…',['la determinación','el carisma','la profundidad','la paciencia']],
+['Para aprender algo nuevo…',['practico y aprendo haciendo','aprendo en grupo, hablando','estudio la teoría con cuidado','voy poco a poco a mi ritmo']],
+['Si tengo que hablar en público…',['me gusta, puedo convencer','me encanta, soy el centro','me pongo nervioso y lo preparo mucho','prefiero evitarlo']],
+['Cuando hay que esperar resultados…',['me impaciento y presiono','me olvido y sigo con otra cosa','me preocupo e imagino lo peor','espero sin angustia']],
+['En las tareas de la casa…',['organizo quién hace qué','las hago cantando, pero no termino','las hago bien y con orden','las hago cuando hace falta']],
+['Mi estilo de vestir…',['práctico y con presencia','llamativo y colorido','cuidado y elegante','cómodo y sencillo']],
+['Frente a la presión…',['rindo más','la tomo con humor','me agobio','sigo tranquilo']],
+['Mi tipo de amistad…',['amigos con quienes hago proyectos','muchísimos amigos','pocos amigos, pero profundos','amigos de toda la vida, sin drama']],
+['Si un plan se cancela…',['armo otro enseguida','me invento otra cosa divertida','me desilusiono bastante','me quedo en casa feliz']],
+['Cuando escucho a alguien…',['quiero que vaya al punto','lo interrumpo para contar algo mío','pongo atención a lo que siente','lo escucho sin apuro']],
+['Lo que más valoro en la vida…',['los logros','la alegría','el sentido y la belleza','la paz']],
+['Al conducir o andar en la calle…',['voy rápido y decidido','me distraigo con todo','voy atento a cada detalle','voy despacio y sin estrés']],
+['En una tienda…',['sé lo que quiero y lo compro','compro lo que me llama la atención','reviso y comparo mucho','compro lo de siempre']],
+['Si me dan una responsabilidad grande…',['me entusiasma liderar','me entusiasma, aunque me organizo mal','me da miedo no hacerlo perfecto','la acepto con calma, sin mucho entusiasmo']],
+['Cuando alguien llora frente a mí…',['busco una solución','intento hacerlo sonreír','me conmuevo y lloro también','me quedo a su lado en silencio']],
+['Mi energía al despertar…',['me levanto listo para la acción','me levanto hablando y cantando','me cuesta, depende de mi ánimo','me levanto lento y sin apuro']],
+['Si pudiera tener un superpoder…',['fuerza o poder para dirigir','volar y divertirme','leer mentes','teletransportarme para no apurarme nunca']],
+['Al final del día me siento bien si…',['logré lo que me propuse','me reí mucho','hice algo con calidad o sentido','fue un día tranquilo']],
+['Si fuera un animal, sería…',['un león','un delfín','un búho','una tortuga']]];
+
+let st={name:'',g:'h',i:-1,ans:[],order:[]},group=[];
+try{group=JSON.parse(localStorage.getItem('temp-grupo')||'[]')}catch(e){}
+const save=()=>{try{localStorage.setItem('temp-grupo',JSON.stringify(group))}catch(e){}};
+const keep=()=>{try{st.i>=0?localStorage.setItem('temp-avance',JSON.stringify(st)):localStorage.removeItem('temp-avance')}catch(e){}};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const $=id=>document.getElementById(id);
+const nm=(k,g)=>g==='m'?T[k].nf:T[k].n;
+const score=()=>{const s={col:0,san:0,mel:0,fle:0};st.ans.forEach(a=>{if(a)s[a]++});return s};
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+
+/* rueda */
+const W=$('wheel');
+function wheel(s,total){
+ const cx=200,cy=200,R=170,r0=46;const ang={col:[-90,0],san:[0,90],fle:[90,180],mel:[180,270]};
+ const sym={col:'🜂',san:'🜁',mel:'🜃',fle:'🜄'};
+ const p=(a,r)=>[cx+r*Math.cos(a*Math.PI/180),cy+r*Math.sin(a*Math.PI/180)];
+ const arc=(a0,a1,r1,r2)=>{const[a,b]=p(a0,r2),[c,d]=p(a1,r2),[e,f]=p(a1,r1),[g,h]=p(a0,r1);return`M${a},${b}A${r2},${r2} 0 0 1 ${c},${d}L${e},${f}A${r1},${r1} 0 0 0 ${g},${h}Z`};
+ const mx=Math.max(1,...K.map(k=>s[k]));
+ let h=`<circle cx="200" cy="200" r="${R+12}" fill="none" stroke="var(--line)" stroke-width="2"/>`;
+ K.forEach(k=>{const[a0,a1]=ang[k];const f=total?s[k]/Math.max(mx,total/2.2):0;const rr=r0+(R-r0)*Math.min(1,f);
+  h+=`<path d="${arc(a0+2,a1-2,r0,R)}" fill="${T[k].hex}" opacity=".14"/>`;
+  h+=`<path d="${arc(a0+2,a1-2,r0,Math.max(r0+1,rr))}" fill="${T[k].hex}" style="transition:d .4s"/>`;
+  const[lx,ly]=p((a0+a1)/2,R-34);
+  h+=`<text x="${lx}" y="${ly-6}" text-anchor="middle" font-family="Young Serif,serif" font-size="17" fill="var(--ink)">${T[k].el}</text>`;
+  h+=`<text x="${lx}" y="${ly+16}" text-anchor="middle" font-size="15" font-weight="700" fill="var(--ink)">${s[k]||0}</text>`});
+ h+=`<circle cx="200" cy="200" r="${r0-4}" fill="var(--bg)" stroke="var(--line)" stroke-width="2"/><text x="200" y="196" text-anchor="middle" font-size="13" fill="var(--mut)">respuestas</text><text x="200" y="218" text-anchor="middle" font-family="Young Serif,serif" font-size="20" fill="var(--ink)">${total}/${Q.length}</text>`;
+ W.innerHTML=h}
+$('legend').innerHTML=K.map(k=>`<span><b style="background:${T[k].hex}"></b>${T[k].n} · ${T[k].el}</span>`).join('');
+
+/* pantallas */
+function start(){
+ $('stage').innerHTML=`<h3>Antes de empezar</h3>
+ <form id="f" style="margin-top:14px"><label for="nm">Tu nombre</label><input id="nm" type="text" autocomplete="off" maxlength="40" placeholder="Ej.: Ana" value="${esc(st.name)}">
+ <div class="seg" role="radiogroup" aria-label="Género"><button type="button" data-g="h" class="${st.g==='h'?'on':''}">Hombre</button><button type="button" data-g="m" class="${st.g==='m'?'on':''}">Mujer</button></div>
+ <p class="note">El género solo cambia cómo se describe el resultado (colérico/colérica, etc.).</p>
+ <div class="nav"><button class="btn pri" type="submit">Empezar el test</button></div></form>`;
+ $('stage').querySelectorAll('[data-g]').forEach(b=>b.onclick=()=>{st.g=b.dataset.g;$('stage').querySelectorAll('[data-g]').forEach(x=>x.classList.toggle('on',x===b))});
+ $('f').onsubmit=e=>{e.preventDefault();st.name=$('nm').value.trim()||'Sin nombre';st.i=0;st.ans=Array(Q.length).fill(null);st.order=Q.map(()=>shuffle(K.map((k,j)=>j)));ask()};
+ wheel({col:0,san:0,mel:0,fle:0},0)}
+function ask(){
+ keep();const q=Q[st.i],done=st.ans.filter(Boolean).length;
+ $('stage').innerHTML=`<div class="prog"><i style="width:${done/Q.length*100}%"></i></div>
+ <div class="meta"><span>Pregunta ${st.i+1} de ${Q.length}</span><span>${esc(st.name)}</span></div>
+ <p class="q">${q[0]}</p><div class="opts">${st.order[st.i].map(j=>`<button class="opt ${st.ans[st.i]===K[j]?'on':''}" data-k="${K[j]}">${q[1][j]}</button>`).join('')}</div>
+ <div class="nav"><button class="btn" id="back" ${st.i===0?'disabled':''}>← Anterior</button><button class="btn" id="quit">Empezar de nuevo</button>${st.i===Q.length-1&&done===Q.length?'<button class="btn pri" id="fin">Ver mi resultado</button>':''}</div>`;
+ $('stage').querySelectorAll('.opt').forEach(b=>b.onclick=()=>{st.ans[st.i]=b.dataset.k;keep();const s=score();wheel(s,st.ans.filter(Boolean).length);
+  if(st.i<Q.length-1){st.i++;setTimeout(ask,160)}else if(st.ans.every(Boolean))finish();else{st.i=st.ans.indexOf(null);ask()}});
+ $('back').onclick=()=>{if(st.i>0){st.i--;keep();ask()}};
+ $('quit').onclick=()=>{const b=$('quit');if(b.dataset.c){st={name:'',g:'h',i:-1,ans:[],order:[]};keep();start()}else{b.dataset.c=1;b.textContent='¿Seguro? Se pierde el avance'}};
+ const f=$('fin');if(f)f.onclick=finish;
+ wheel(score(),done)}
+function rank(s){return K.slice().sort((a,b)=>s[b]-s[a])}
+function finish(){
+ const s=score(),r=rank(s),p=r[0],sec=r[1],tot=Q.length;
+ group.push({n:st.name,g:st.g,s,d:Date.now()});save();renderGroup();const nm0=st.name;st.i=-1;keep();st.name=nm0;
+ const tie=s[p]===s[sec];
+ const t=T[p],gk=st.g==='m'?'m':'h';
+ $('result').innerHTML=`<p class="note">Resultado de ${esc(st.name)}</p>
+ <div class="big" style="color:${t.hex}">${nm(p,st.g)}</div>
+ <p style="font-size:19px;margin:6px 0 0">${tie?`empatado con <b>${nm(sec,st.g).toLowerCase()}</b>: tienes los dos por igual`:`con rasgos de <b>${nm(sec,st.g).toLowerCase()}</b> · elemento ${t.el.toLowerCase()}`}</p>
+ <div class="res"><div>
+   ${r.map(k=>`<div class="bar"><span>${nm(k,st.g)}</span><div><i style="width:${s[k]/tot*100}%;background:${T[k].hex}"></i></div><span>${Math.round(s[k]/tot*100)}%</span></div>`).join('')}
+   <p style="margin-top:18px">${t.r}</p><p><b>${st.g==='m'?'En ella':'En él'}:</b> ${t[gk]}</p>
+ </div><div class="panel">
+   <h3>Fortalezas</h3><ul>${t.f.map(x=>`<li>${x}</li>`).join('')}</ul>
+   <h3 style="margin-top:14px">A cuidar</h3><ul>${t.d.map(x=>`<li>${x}</li>`).join('')}</ul>
+   <p style="margin-top:14px"><b>Consejo:</b> ${t.t}</p>
+ </div></div>
+ <div class="nav"><button class="btn pri" id="next">Siguiente persona</button><button class="btn" id="cp1">Copiar mi resultado</button><span id="ok1" class="note" style="align-self:center"></span></div>`;
+ $('resBand').classList.remove('hide');
+ $('next').onclick=()=>{st={name:'',g:'h',i:-1,ans:[],order:[]};$('resBand').classList.add('hide');start();window.scrollTo({top:0,behavior:'smooth'})};
+ $('cp1').onclick=()=>copy(`${st.name}: ${nm(p,st.g)} con rasgos de ${nm(sec,st.g).toLowerCase()} (${K.map(k=>T[k].n+' '+Math.round(s[k]/tot*100)+'%').join(', ')})`,'ok1');
+ $('stage').innerHTML=`<h3>¡Listo, ${esc(st.name)}!</h3><p>Tu resultado está aquí abajo y ya quedó en la tabla del grupo.</p><div class="nav"><a class="btn pri" href="#resBand" style="text-decoration:none">Ver resultado ↓</a></div>`;
+ $('resBand').id='resBand';$('resBand').scrollIntoView({behavior:'smooth'})}
+function copy(txt,id){navigator.clipboard.writeText(txt).then(()=>{$(id).textContent='Copiado ✓'},()=>{$(id).textContent='No se pudo copiar'})}
+function renderGroup(){
+ if(!group.length){$('group').innerHTML='<p class="note" style="margin-top:12px">Todavía nadie ha hecho el test en este dispositivo.</p>';return}
+ const cnt={col:0,san:0,mel:0,fle:0};group.forEach(x=>cnt[rank(x.s)[0]]++);
+ $('group').innerHTML=`<div style="margin-top:14px">${K.map(k=>`<div class="bar"><span>${T[k].n}</span><div><i style="width:${cnt[k]/group.length*100}%;background:${T[k].hex}"></i></div><span>${cnt[k]}</span></div>`).join('')}</div>
+ <table class="stack"><thead><tr><th>Nombre</th><th>Género</th><th>Principal</th><th>Secundario</th><th></th></tr></thead><tbody>
+ ${group.map((x,i)=>{const r=rank(x.s);return`<tr><td>${esc(x.n)}</td><td>${x.g==='m'?'Mujer':'Hombre'}</td><td><span class="dot" style="background:${T[r[0]].hex}"></span>${nm(r[0],x.g)}</td><td>${nm(r[1],x.g)}</td><td><button class="btn" style="min-height:36px;padding:4px 12px;font-size:14px" data-del="${i}" aria-label="Borrar ${esc(x.n)}">Borrar</button></td></tr>`}).join('')}
+ </tbody></table>
+ <div class="nav"><button class="btn pri" id="cpg">Copiar resumen</button><button class="btn" id="clr">Borrar todo</button><span id="okg" class="note" style="align-self:center"></span></div>`;
+ $('group').querySelectorAll('[data-del]').forEach(b=>b.onclick=()=>{group.splice(+b.dataset.del,1);save();renderGroup()});
+ $('cpg').onclick=()=>copy('Temperamentos del grupo:\n'+group.map(x=>{const r=rank(x.s);return`• ${x.n}: ${nm(r[0],x.g)} con rasgos de ${nm(r[1],x.g).toLowerCase()}`}).join('\n'),'okg');
+ $('clr').onclick=()=>{const b=$('clr');if(b.dataset.c){group=[];save();renderGroup()}else{b.dataset.c=1;b.textContent='¿Seguro? Toca otra vez'}}}
+$('types').innerHTML=K.map(k=>{const t=T[k];return`<article style="border-color:${t.hex}"><h3>${t.n} <span class="note">· ${t.el}</span></h3><p style="margin:6px 0">${t.r}</p><p class="note" style="font-size:14px"><b>Él:</b> ${t.h}</p><p class="note" style="font-size:14px"><b>Ella:</b> ${t.m}</p></article>`}).join('');
+try{const v=JSON.parse(localStorage.getItem('temp-avance')||'null');if(v&&v.ans&&v.ans.length===Q.length&&v.i>=0){st=v;ask()}else start()}catch(e){start()}
+renderGroup();
+}
+</script>
+</body>
+</html>
